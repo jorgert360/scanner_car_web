@@ -104,7 +104,13 @@ def category_view(category):
     codes = OBDCode.query.filter(OBDCode.code.startswith(category)).all()
     category_name = valid_categories[category]
     
-    return render_template('index.html', codes=codes, query=f"Categoría: {category_name}")
+    # Pass category info separately so search input stays clean
+    return render_template('index.html', 
+                           codes=codes, 
+                           query='',  # Keep search input empty
+                           category_name=category_name,
+                           category_char=category,
+                           is_category_view=True)
 
 
 @app.errorhandler(404)

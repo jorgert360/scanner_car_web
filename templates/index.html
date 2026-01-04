@@ -108,10 +108,30 @@
 </section>
 
 <!-- Results Section -->
-{% if query or codes %}
+{% if query or codes or is_category_view %}
 <section id="results" class="py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {% if query %}
+        {% if is_category_view %}
+        <!-- Category View Header -->
+        <div class="mb-8">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-white mb-2">
+                        Categoría: <span class="text-primary-400">{{ category_name }}</span>
+                    </h2>
+                    <p class="text-slate-400">{{ codes|length }} código(s) en esta categoría</p>
+                </div>
+                <a href="{{ url_for('home') }}"
+                    class="inline-flex items-center px-5 py-2.5 bg-slate-700 hover:bg-slate-600 text-white font-medium rounded-xl transition-colors border border-slate-600">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    Volver al Buscador
+                </a>
+            </div>
+        </div>
+        {% elif query %}
         <div class="mb-8">
             <h2 class="text-2xl font-bold text-white mb-2">
                 Resultados para: <span class="text-primary-400">"{{ query }}"</span>
