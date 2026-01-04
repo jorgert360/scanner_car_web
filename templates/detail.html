@@ -1,0 +1,332 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ code.code }} - {{ code.title }} | Scanner Car{% endblock %}
+
+{% block extra_head %}
+<!-- SEO Meta Tags -->
+<meta name="description"
+    content="{{ code.code }}: {{ code.title }}. {{ code.description }} Causas, síntomas y soluciones para este código de falla OBD2.">
+<meta property="og:title" content="{{ code.code }} - {{ code.title }}">
+<meta property="og:description"
+    content="Diagnóstico completo del código {{ code.code }}. Consulta causas, síntomas y cómo reparar esta falla.">
+<meta property="og:type" content="article">
+{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<div class="bg-slate-800/30 border-b border-slate-700/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <nav class="flex items-center space-x-2 text-sm">
+            <a href="{{ url_for('home') }}" class="text-slate-400 hover:text-primary-400 transition-colors">Inicio</a>
+            <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+            <a href="{{ url_for('category_view', category=code.code[0]) }}"
+                class="text-slate-400 hover:text-primary-400 transition-colors">{{ code.category_name }}</a>
+            <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+            <span class="text-primary-400 font-medium">{{ code.code }}</span>
+        </nav>
+    </div>
+</div>
+
+<!-- Main Content -->
+<section class="py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            <!-- Main Column -->
+            <div class="lg:col-span-2 space-y-8">
+
+                <!-- Header Card -->
+                <div class="bg-slate-800/50 backdrop-blur-sm rounded-2xl border border-slate-700/50 p-8">
+                    <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+                        <div>
+                            <h1
+                                class="text-4xl sm:text-5xl font-bold bg-gradient-to-r from-primary-400 to-accent-400 bg-clip-text text-transparent mb-2">
+                                {{ code.code }}
+                            </h1>
+                            <p class="text-slate-400">{{ code.category_name }}</p>
+                        </div>
+
+                        <!-- Severity Badge -->
+                        <div class="flex items-center space-x-2">
+                            {% if code.severity == 'Crítica/No conducir' %}
+                            <span
+                                class="px-4 py-2 bg-red-500/20 text-red-400 border border-red-500/30 font-semibold rounded-xl flex items-center">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                                </svg>
+                                Crítica
+                            </span>
+                            {% elif code.severity == 'Moderada' %}
+                            <span
+                                class="px-4 py-2 bg-yellow-500/20 text-yellow-400 border border-yellow-500/30 font-semibold rounded-xl flex items-center">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                {{ code.severity }}
+                            </span>
+                            {% else %}
+                            <span
+                                class="px-4 py-2 bg-green-500/20 text-green-400 border border-green-500/30 font-semibold rounded-xl flex items-center">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                {{ code.severity }}
+                            </span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <h2 class="text-2xl font-semibold text-white mb-4">
+                        {{ code.title }}
+                    </h2>
+
+                    {% if code.description %}
+                    <p class="text-slate-300 leading-relaxed">
+                        {{ code.description }}
+                    </p>
+                    {% endif %}
+                </div>
+
+                <!-- Ad Space 1: Below Title -->
+                <div class="bg-gray-200 h-24 rounded-xl flex items-center justify-center text-gray-500 my-4">
+                    <div class="text-center">
+                        <svg class="w-6 h-6 mx-auto mb-1 opacity-50" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                        </svg>
+                        <span class="text-sm">Espacio Publicitario (AdSense)</span>
+                    </div>
+                </div>
+
+                <!-- Causes Section -->
+                {% if code.causes %}
+                <div class="bg-slate-800/50 backdrop-blur-sm rounded-2xl border border-slate-700/50 p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-red-500/20 rounded-xl flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white">Posibles Causas</h3>
+                    </div>
+                    <div class="text-slate-300 leading-relaxed">
+                        <ul class="space-y-3">
+                            {% for cause in code.causes.split(',') %}
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-red-400 mr-3 mt-0.5 flex-shrink-0" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                {{ cause.strip() }}
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Symptoms Section -->
+                {% if code.symptoms %}
+                <div class="bg-slate-800/50 backdrop-blur-sm rounded-2xl border border-slate-700/50 p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-yellow-500/20 rounded-xl flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white">Síntomas que Notarás</h3>
+                    </div>
+                    <div class="text-slate-300 leading-relaxed">
+                        <ul class="space-y-3">
+                            {% for symptom in code.symptoms.split(',') %}
+                            <li class="flex items-start">
+                                <svg class="w-5 h-5 text-yellow-400 mr-3 mt-0.5 flex-shrink-0" fill="currentColor"
+                                    viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                {{ symptom.strip() }}
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Ad Space 2: Before Solutions -->
+                <div class="bg-gray-200 h-24 rounded-xl flex items-center justify-center text-gray-500 my-4">
+                    <div class="text-center">
+                        <svg class="w-6 h-6 mx-auto mb-1 opacity-50" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                        </svg>
+                        <span class="text-sm">Espacio Publicitario (AdSense)</span>
+                    </div>
+                </div>
+
+                <!-- Solutions Section -->
+                {% if code.solutions %}
+                <div class="bg-slate-800/50 backdrop-blur-sm rounded-2xl border border-green-500/30 p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center mr-4">
+                            <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white">Cómo Solucionarlo</h3>
+                    </div>
+                    <div class="text-slate-300 leading-relaxed">
+                        <p>{{ code.solutions }}</p>
+                    </div>
+
+                    <!-- Warning Note -->
+                    <div class="mt-6 p-4 bg-slate-900/50 rounded-xl border border-slate-600/50">
+                        <div class="flex items-start">
+                            <svg class="w-5 h-5 text-amber-400 mr-3 mt-0.5 flex-shrink-0" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <p class="text-slate-400 text-sm">
+                                <strong class="text-slate-300">Nota:</strong> Esta información es de referencia general.
+                                Siempre consulta con un mecánico profesional para diagnósticos y reparaciones precisas.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Amazon CTA Button -->
+                    <div class="mt-6 pt-6 border-t border-slate-600/50">
+                        <a href="#"
+                            onclick="alert('Aquí iría el enlace de afiliado de Amazon para: {{ code.code }}'); return false;"
+                            class="w-full flex items-center justify-center px-6 py-4 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-400 hover:to-blue-500 text-white font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                            Buscar Repuestos en Amazon para este código
+                        </a>
+                        <p class="text-slate-500 text-xs text-center mt-2">Enlaces de afiliado - Ayudas a mantener este
+                            sitio</p>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Sidebar -->
+            <div class="space-y-6">
+
+                <!-- Quick Info Card -->
+                <div class="bg-slate-800/50 backdrop-blur-sm rounded-2xl border border-slate-700/50 p-6">
+                    <h3 class="text-lg font-semibold text-white mb-4">Información Rápida</h3>
+
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center py-2 border-b border-slate-700/50">
+                            <span class="text-slate-400">Código</span>
+                            <span class="text-white font-mono font-semibold">{{ code.code }}</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-slate-700/50">
+                            <span class="text-slate-400">Categoría</span>
+                            <span class="text-white">{{ code.category_short }}</span>
+                        </div>
+                        <div class="flex justify-between items-center py-2 border-b border-slate-700/50">
+                            <span class="text-slate-400">Severidad</span>
+                            {% if code.severity == 'Crítica/No conducir' %}
+                            <span class="text-red-400 font-medium">Crítica</span>
+                            {% elif code.severity == 'Moderada' %}
+                            <span class="text-yellow-400 font-medium">{{ code.severity }}</span>
+                            {% else %}
+                            <span class="text-green-400 font-medium">{{ code.severity }}</span>
+                            {% endif %}
+                        </div>
+                        <div class="flex justify-between items-center py-2">
+                            <span class="text-slate-400">Tipo</span>
+                            <span class="text-white">
+                                {% if code.code[0] == 'P' %}Motor/Transmisión
+                                {% elif code.code[0] == 'B' %}Carrocería
+                                {% elif code.code[0] == 'C' %}Chasis
+                                {% elif code.code[0] == 'U' %}Red/Comunicación
+                                {% endif %}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search Again -->
+                <div
+                    class="bg-gradient-to-br from-primary-500/10 to-accent-500/10 rounded-2xl border border-primary-500/20 p-6">
+                    <h3 class="text-lg font-semibold text-white mb-4">¿Otro Código?</h3>
+                    <form action="{{ url_for('home') }}" method="GET">
+                        <div class="flex">
+                            <input type="text" name="q" placeholder="Ej: P0420"
+                                class="flex-1 px-4 py-3 bg-slate-800/80 text-white rounded-l-xl border border-slate-600/50 focus:border-primary-500 focus:outline-none placeholder-slate-500">
+                            <button type="submit"
+                                class="px-4 py-3 bg-primary-500 hover:bg-primary-400 text-white rounded-r-xl transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Related Codes -->
+                {% if related_codes %}
+                <div class="bg-slate-800/50 backdrop-blur-sm rounded-2xl border border-slate-700/50 p-6">
+                    <h3 class="text-lg font-semibold text-white mb-4">Códigos Relacionados</h3>
+                    <div class="space-y-3">
+                        {% for related in related_codes %}
+                        <a href="{{ url_for('code_detail', code_id=related.code) }}"
+                            class="block p-3 bg-slate-700/30 rounded-xl hover:bg-slate-700/50 transition-colors group">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-primary-400 font-semibold group-hover:text-primary-300">{{
+                                        related.code }}</span>
+                                    <p class="text-slate-400 text-sm truncate">{{ related.title[:40] }}...</p>
+                                </div>
+                                <svg class="w-4 h-4 text-slate-500 group-hover:text-primary-400" fill="none"
+                                    stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 5l7 7-7 7" />
+                                </svg>
+                            </div>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Back Button -->
+<section class="pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <a href="{{ url_for('home') }}"
+            class="inline-flex items-center text-slate-400 hover:text-primary-400 transition-colors">
+            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            Volver al buscador
+        </a>
+    </div>
+</section>
+{% endblock %}
